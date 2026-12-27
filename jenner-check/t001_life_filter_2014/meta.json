@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_life_filter_2014",
+  "source_file": "EDA_GraceLang.sas",
+  "source_blob_sha": "424cf96ef8568709e8e3204e8b79141f565e76e4",
+  "source_commit": "2a01f85b5e986a621175904062d82b6fec9344e2",
+  "notes": "The 2014 filter (PROC SQL) and PROC PRINT from EDA_GraceLang.sas, unmodified; WORK.LIFE is supplied by a 24-row sample of LifeExpectancyData.csv in autoexec.sas in place of the PROC IMPORT."
+}

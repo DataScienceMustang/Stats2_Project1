@@ -1,0 +1,41 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* stand-in for the PROC IMPORT result: first columns of LifeExpectancyData.csv, same names PROC IMPORT would give */
+3          data life;
+4            infile datalines dsd;
+5            length Country $ 30 Status $ 12;
+6            input Country $ Year Status $ Life_expectancy Adult_Mortality infant_deaths Alcohol;
+7            datalines;
+32         ;
+33         run;
+
+NOTE: The data set WORK.LIFE has 24 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         /*FILTER TO ONLY 2014*/
+36         proc sql;
+37         create table life as select *
+38         from life
+39         where Year =2014; quit;
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table WORK.LIFE created, with 12 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+40
+41
+42         proc print data = life (obs=5);
+43         run;
+
+NOTE: There were 5 observations read from the data set WORK.LIFE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
